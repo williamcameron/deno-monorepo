@@ -1,20 +1,31 @@
-# deno-monorepo
+# Deno workspace example
 
-This is a very simple application using Deno workspaces.  It intialises a very simple Vite website application, that consumes an simple "authentication" module.
+A React and Vite website consumes the `@scope/simple-login` workspace package.
+Install Deno 2, then run:
 
-`deno i`
+```sh
+deno install
+deno task dev
+```
 
-`deno task dev`
+Open http://localhost:5173. The demo credentials are `admin` / `password`.
+Authentication is client-side demo state only; it is not suitable for protecting
+real accounts or data.
 
-Visit: http://localhost:5173
+```sh
+deno task build    # production build in website/dist
+deno task preview  # serve the production build locally
+deno task check    # TypeScript checks
+deno task lint     # Deno lint
+deno task test     # Deno tests
+deno fmt --check   # formatting check
+```
 
+The root `deno.json` defines the workspace and tasks. The login package declares
+its name and exports in `simple-login/deno.json`; Vite resolves that workspace
+import through the alias in `website/vite.config.ts`. npm dependencies are
+listed in `package.json`, and `deno.lock` records resolved versions. Deno
+automatically manages `node_modules` for Vite.
 
-You can try username `admin` and `password` to simulute logging in.  The authentication is handled by the `simple-login` package, and only uses simple react state.
-
-The main areas to highlight would be:
-
-* The root deno.json `workspace` element, this allows Deno to be aware of all the packages in the monorepo.
-* simple-login deno.json has a `name`, this is used to reference the package within "website"
-* website `vite.config.ts` has some custom alias resolution specified. This is needed as we are referencing the package bare specifiers locally.
-
-You can find more info here: https://docs.deno.com/runtime/fundamentals/workspaces/
+See the
+[Deno workspace documentation](https://docs.deno.com/runtime/fundamentals/workspaces/).

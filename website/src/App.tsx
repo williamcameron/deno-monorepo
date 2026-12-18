@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
 import "./App.css";
-import { login, greet } from "@scope/simple-login";
+import { greet, login } from "@scope/simple-login";
 
 type User = {
   displayName: string;
@@ -40,7 +39,7 @@ function App() {
     <>
       <div>
         <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
+          <img src="/vite.svg" className="logo" alt="Vite logo" />
         </a>
         <a href="https://react.dev" target="_blank">
           <img src={reactLogo} className="logo react" alt="React logo" />
@@ -48,7 +47,10 @@ function App() {
       </div>
       <h1>Vite + React + Deno + TypeScript + Workspaces</h1>
       <div className="card">
-        <button onClick={() => setCount((count: number): number => count + 1)}>
+        <button
+          type="button"
+          onClick={() => setCount((count: number): number => count + 1)}
+        >
           count is {count}
         </button>
 
@@ -61,7 +63,7 @@ function App() {
                 flexDirection: "column",
                 gap: "10px",
                 alignItems: "center",
-                backgroundColor: "rbga(0, 0, 0, 0.1)",
+                backgroundColor: "rgba(0, 0, 0, 0.1)",
                 width: "300px",
                 justifyContent: "center",
                 margin: "auto",
@@ -70,6 +72,7 @@ function App() {
               }}
               onSubmit={(e: React.FormEvent<HTMLFormElement>): void => {
                 e.preventDefault();
+                doLogin();
               }}
             >
               <label style={{ display: "flex" }}>
@@ -79,8 +82,7 @@ function App() {
                   value={username}
                   placeholder="Username"
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                    setUsername(e.target.value)
-                  }
+                    setUsername(e.target.value)}
                   style={{ marginLeft: "10px" }}
                 />
               </label>
@@ -91,12 +93,11 @@ function App() {
                   value={password}
                   placeholder="Password"
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                    setPassword(e.target.value)
-                  }
+                    setPassword(e.target.value)}
                   style={{ marginLeft: "10px" }}
                 />
               </label>
-              <button onClick={(): void => doLogin()}>Login</button>
+              <button type="submit">Login</button>
             </form>
           </>
         )}
@@ -106,7 +107,9 @@ function App() {
             <h1>Logged In</h1>
             <h2>{greet(userData.displayName)}</h2>
             <p>Last logged in: {userData.lastLoggedIn}</p>
-            <button onClick={(): void => setLoggedIn(false)}>Logout</button>
+            <button type="button" onClick={(): void => setLoggedIn(false)}>
+              Logout
+            </button>
           </>
         )}
       </div>
