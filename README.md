@@ -1,31 +1,33 @@
-# Deno workspace example
+# The Common Room
 
-A React and Vite website consumes the `@scope/simple-login` workspace package.
-Install Deno 2, then run:
+A small, old-school forum built with Deno workspaces, React and Vite. Visitors
+can browse topics anonymously; the demo account can start topics and post
+replies.
 
 ```sh
 deno install
 deno task dev
 ```
 
-Open http://localhost:5173. The demo credentials are `admin` / `password`.
-Authentication is client-side demo state only; it is not suitable for protecting
-real accounts or data.
+Visit http://127.0.0.1:8000. Log in with **admin** / **password** to post.
+`deno task dev` builds the frontend and starts the server; run it again after
+changing frontend code. Posts are stored in `forum-data.json` in the project
+root and survive server restarts. The initial sample topics are used until the
+first post is saved. Sessions are held in memory and end when the server
+restarts.
+
+This is a local demonstration, not a production authentication system. It has a
+single shared, hard-coded account, no registration, and no password management.
+The server listens on localhost only.
 
 ```sh
-deno task build    # production build in website/dist
-deno task preview  # serve the production build locally
+deno task build    # build website into website/dist
 deno task check    # TypeScript checks
 deno task lint     # Deno lint
 deno task test     # Deno tests
 deno fmt --check   # formatting check
 ```
 
-The root `deno.json` defines the workspace and tasks. The login package declares
-its name and exports in `simple-login/deno.json`; Vite resolves that workspace
-import through the alias in `website/vite.config.ts`. npm dependencies are
-listed in `package.json`, and `deno.lock` records resolved versions. Deno
-automatically manages `node_modules` for Vite.
-
-See the
-[Deno workspace documentation](https://docs.deno.com/runtime/fundamentals/workspaces/).
+The workspace contains `website` (UI), `server` (HTTP API and static files),
+`forum` (shared forum types and seed data), and `simple-login` (demo login). npm
+dependencies are in `package.json` and resolved versions in `deno.lock`.

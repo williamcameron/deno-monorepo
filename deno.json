@@ -1,12 +1,11 @@
 {
-  "workspace": ["./simple-login", "./website"],
+  "workspace": ["./simple-login", "./forum", "./server", "./website"],
   "nodeModulesDir": "auto",
   "fmt": { "exclude": ["**/*.svg"] },
   "tasks": {
-    "dev": "deno run -A npm:vite website",
+    "dev": "deno task build && deno run --allow-net=127.0.0.1:8000 --allow-read --allow-write=forum-data.json --allow-env=PORT,FORUM_DATA server/main.ts",
     "build": "deno run -A npm:vite build website",
-    "preview": "deno run -A npm:vite preview website",
-    "check": "deno check website/src/main.tsx website/vite.config.ts simple-login/main.ts",
+    "check": "deno check website/src/main.tsx website/vite.config.ts server/main.ts simple-login/main.ts forum/main.ts",
     "lint": "deno lint",
     "test": "deno test"
   }
