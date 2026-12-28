@@ -33,6 +33,9 @@ export default function App() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [postLoginView, setPostLoginView] = useState<"new" | "thread" | null>(
+    null,
+  );
   const thread = threads.find((item) => item.id === selected);
   async function refresh() {
     setThreads(await api<Thread[]>("/api/threads"));
@@ -51,6 +54,10 @@ export default function App() {
   function go(next: View) {
     setMessage("");
     setView(next);
+  }
+  function loginFor(next: "new" | "thread") {
+    setPostLoginView(next);
+    go("login");
   }
   function open(item: Thread) {
     setSelected(item.id);
@@ -104,13 +111,24 @@ export default function App() {
                 run(async () => {
                   await api("/api/logout", {});
                   setUser(null);
+                  setPostLoginView(null);
                   go("board");
                 })}
             >
               LOG OUT
             </button>
           )
-          : <button type="button" onClick={() => go("login")}>LOG IN</button>}
+          : (
+            <button
+              type="button"
+              onClick={() => {
+                setPostLoginView(null);
+                go("login");
+              }}
+            >
+              LOG IN
+            </button>
+          )}
       </nav>
       <main>
         <div className="breadcrumbs">
@@ -163,7 +181,8 @@ export default function App() {
                   <button
                     className="primary"
                     type="button"
-                    onClick={() => go(user ? "new" : "login")}
+                    onClick={() =>
+                      user ? go("new") : loginFor("new")}
                   >
                     + &nbsp; NEW TOPIC
                   </button>
@@ -236,7 +255,9 @@ export default function App() {
                       });
                       setUser(result.user);
                       setPassword("");
-                      go(selected && thread ? "thread" : "board");
+                      const destination = postLoginView;
+                      setPostLoginView(null);
+                      go(destination ?? "board");
                     });
                   }}
                 >
@@ -403,7 +424,7 @@ export default function App() {
                       Want to join the conversation?{" "}
                       <button
                         type="button"
-                        onClick={() => go("login")}
+                        onClick={() => loginFor("thread")}
                       >
                         Log in to reply →
                       </button>
